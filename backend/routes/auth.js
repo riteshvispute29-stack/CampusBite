@@ -22,7 +22,7 @@ router.post('/send-otp', async (req, res) => {
 
   try {
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
-    
+
     // Store OTP in DB (upsert)
     await Otp.findOneAndUpdate(
       { email },
@@ -48,7 +48,7 @@ router.post('/send-otp', async (req, res) => {
 // @desc Verify OTP for Host or Guest
 router.post('/verify-otp', async (req, res) => {
   const { email, otp, role } = req.body;
-  
+
   try {
     const otpRecord = await Otp.findOne({ email, otp });
     if (!otpRecord) return res.status(400).json({ msg: 'Invalid or expired OTP' });
@@ -98,7 +98,7 @@ router.post('/login-academic', async (req, res) => {
     if (!user) {
       const email = `${id}@apsit.edu.in`; // mock email
       user = await User.findOne({ email });
-      
+
       if (user) {
         // If they previously logged in as guest/host with this email, upgrade their account
         user.moodleId = id;
@@ -106,7 +106,7 @@ router.post('/login-academic', async (req, res) => {
       } else {
         user = new User({ moodleId: id, email, role });
       }
-      
+
       // Hash password
       const salt = await bcrypt.genSalt(10);
       user.password = await bcrypt.hash(password, salt);
