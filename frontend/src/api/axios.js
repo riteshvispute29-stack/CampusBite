@@ -1,11 +1,11 @@
-import axios from 'axios';
+import axios from "axios";
 
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+const instance = axios.create({
+  baseURL: import.meta.env.VITE_API_URL
 });
 
-// Add a request interceptor to add the JWT token to requests
-api.interceptors.request.use(
+// I kept your JWT request interceptor here so your Host login stays working!
+instance.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
     if (token) {
@@ -18,4 +18,4 @@ api.interceptors.request.use(
   }
 );
 
-export default api;
+export default instance;
