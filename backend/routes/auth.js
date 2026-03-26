@@ -21,8 +21,9 @@ router.post('/send-otp', async (req, res) => {
   if (role !== 'host' && role !== 'guest') return res.status(400).json({ msg: 'Invalid role for OTP login' });
 
   try {
-    console.log("📩 Sending OTP to:", email);
+    console.log("🔥 STEP 1: Route hit");
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    console.log("🔥 STEP 2: OTP generated");
 
     // Store OTP in DB (upsert)
     await Otp.findOneAndUpdate(
@@ -37,6 +38,7 @@ router.post('/send-otp', async (req, res) => {
       subject: 'Your Canteen Login OTP',
       message: `Your OTP is ${otp}. It is valid for 5 minutes.`
     });
+    console.log("🔥 STEP 3: Email function completed");
 
     res.json({ msg: 'OTP sent successfully' });
   } catch (err) {
