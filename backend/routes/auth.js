@@ -21,6 +21,7 @@ router.post('/send-otp', async (req, res) => {
   if (role !== 'host' && role !== 'guest') return res.status(400).json({ msg: 'Invalid role for OTP login' });
 
   try {
+    console.log("📩 Sending OTP to:", email);
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
     // Store OTP in DB (upsert)
